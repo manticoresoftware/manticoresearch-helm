@@ -1,7 +1,7 @@
 name: k3s Testing
 on:
   push:
-    branches: [ master ]
+    branches: [ master, ci/pr16-dev-library-431ed0e ]
   pull_request:
     branches: [ master ]
 

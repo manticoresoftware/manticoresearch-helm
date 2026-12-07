@@ -11,13 +11,19 @@
     ],
     "require": {
         "guzzlehttp/guzzle": "^7.3",
-        "manticoresoftware/manticoresearch-auto-replication": "2.1.3"
+        "manticoresoftware/manticoresearch-auto-replication": "dev-fix/shared-replica-peer-probe#431ed0ea2d5797e03eb7ce623de30311366173b6"
     },
     "require-dev": {
         "roave/security-advisories": "dev-latest"
     },
     "autoload": {
         "psr-4": {
+        }
+    },
+    "repositories": {
+        "auto-replication": {
+            "type": "vcs",
+            "url": "https://github.com/manticoresoftware/manticoresearch-auto-replication.git"
         }
     }
 }
