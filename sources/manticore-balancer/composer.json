@@ -22,7 +22,7 @@
     },
     "repositories": {
         "auto-replication": {
-            "type": "vcs",
+            "type": "git",
             "url": "https://github.com/manticoresoftware/manticoresearch-auto-replication.git"
         }
     }
