@@ -1,6 +1,6 @@
 # Manticore Search Helm Chart
 
-**Version:** 32.1.3
+**Version:** 32.1.3-20261228
 
 The Manticore Search Helm Chart is designed to deploy and manage Manticore Search in Kubernetes. It ensures high availability with out-of-the-box replication and improves read throughput through automatic load balancing.
 
