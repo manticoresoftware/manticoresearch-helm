@@ -24,6 +24,7 @@ $instance = null;
 $workerService = null;
 $autoAddTablesIntoCluster = null;
 $replicationMode = null;
+$clusterOptions = null;
 $labels = null;
 $logLevel = null;
 $isBalancerEnabled = true;
@@ -108,6 +109,7 @@ if ($count <= $min) {
     }
     $manticoreJson->startManticore();
     $manticore = new ManticoreConnector('localhost', $qlPort, $clusterName, -1);
+    $manticore->setClusterOptions($clusterOptions);
 
     $settings = $manticore->showSettings();
     if (!isset($settings['searchd.data_dir'])){
@@ -137,6 +139,7 @@ if ($count <= $min) {
     $manticoreJson->startManticore();
 
     $manticore = new ManticoreConnector('localhost', $qlPort, null, -1);
+    $manticore->setClusterOptions($clusterOptions);
 
     $settings = $manticore->showSettings();
     if (!isset($settings['searchd.data_dir'])){
@@ -184,6 +187,7 @@ if ($count <= $min) {
     $manticoreJson->startManticore();
 
     $manticore = new ManticoreConnector('localhost', $qlPort, null, -1);
+    $manticore->setClusterOptions($clusterOptions);
 
     $settings = $manticore->showSettings();
     if (!isset($settings['searchd.data_dir'])){

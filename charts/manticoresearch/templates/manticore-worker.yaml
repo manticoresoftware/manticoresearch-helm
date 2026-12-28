@@ -75,6 +75,11 @@ spec:
             value: {{ .Values.global.clusterDomainSuffix }}
           - name: REPLICATION_MODE
             value: {{ .Values.worker.replicationMode }}
+          {{- if not (kindIs "string" .Values.worker.clusterOptions) }}
+            {{- fail "worker.clusterOptions must be a string of Galera options" }}
+          {{- end }}
+          - name: CLUSTER_OPTIONS
+            value: {{ .Values.worker.clusterOptions | quote }}
           - name: LOG_LEVEL
             value: {{ .Values.worker.logLevel }}
           {{- if not (kindIs "slice" .Values.worker.searchd.extraArgs) }}

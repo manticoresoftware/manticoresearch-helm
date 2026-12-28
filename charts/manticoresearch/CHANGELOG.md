@@ -1,3 +1,8 @@
+### 32.1.3-20261228
+
+* Added `worker.clusterOptions` for Galera options when creating or joining a replication cluster. Changing the value does not update an existing cluster automatically.
+* Rebuilt worker and balancer images with PHP 8.5.14 or newer within the 8.5 series while keeping Manticore Search at 32.1.3.
+
 ### 32.1.3
 
 * Updated the worker and balancer images to Manticore Search 32.1.3.

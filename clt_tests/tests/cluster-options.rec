@@ -1,0 +1,14 @@
+––– input –––
+helm template default ./charts/manticoresearch | grep -A1 'name: CLUSTER_OPTIONS'
+––– output –––
+          - name: CLUSTER_OPTIONS
+            value: ""
+––– input –––
+helm template configured ./charts/manticoresearch --set-string 'worker.clusterOptions=gcache.size=16G;gcache.recover=yes' | grep -A1 'name: CLUSTER_OPTIONS'
+––– output –––
+          - name: CLUSTER_OPTIONS
+            value: "gcache.size=16G;gcache.recover=yes"
+––– input –––
+if helm template invalid ./charts/manticoresearch --set 'worker.clusterOptions.bad=value' >/dev/null 2>&1; then false; else echo 'non-string cluster options rejected'; fi
+––– output –––
+non-string cluster options rejected
