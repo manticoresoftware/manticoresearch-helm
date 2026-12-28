@@ -1,0 +1,21 @@
+––– block: ./init/init –––
+––– block: ./init/cleanup-release –––
+––– input –––
+printf 'balancer:\n  enabled: false\nworker:\n  replicaCount: 2\n  clusterOptions: "gcache.size=1M"\n  image:\n    tag: ci-local\n' >/tmp/clt-values.yaml; echo 'cluster options values ready'
+––– output –––
+cluster options values ready
+––– block: ./init/install –––
+––– input –––
+if timeout 420 bash -c 'until kubectl get pod my-helm-manticoresearch-worker-0 my-helm-manticoresearch-worker-1 2>/dev/null | grep -c "1/1[[:space:]]*Running" | grep -q 2; do sleep 2; done'; then echo 'both workers ready'; else kubectl get pods -o wide; false; fi
+––– output –––
+both workers ready
+––– input –––
+for pod in my-helm-manticoresearch-worker-0 my-helm-manticoresearch-worker-1; do kubectl exec "$pod" -- sh -c 'test "$CLUSTER_OPTIONS" = "gcache.size=1M" && size=$(stat -c %s /var/lib/manticore/galera.cache) && test "$size" -ge 1048576 && test "$size" -lt 2097152' || exit 1; echo "$pod has configured gcache"; done
+––– output –––
+my-helm-manticoresearch-worker-0 has configured gcache
+my-helm-manticoresearch-worker-1 has configured gcache
+––– input –––
+for pod in my-helm-manticoresearch-worker-0 my-helm-manticoresearch-worker-1; do kubectl exec "$pod" -- mysql -h0 -P9306 -e "SHOW STATUS LIKE 'cluster_manticore_cluster_size'" | grep 'cluster_manticore_cluster_size' | grep -qE '\|[[:space:]]*2[[:space:]]*\|' || exit 1; done; echo 'two workers joined one cluster'
+––– output –––
+two workers joined one cluster
+––– block: ./init/cleanup-release –––
